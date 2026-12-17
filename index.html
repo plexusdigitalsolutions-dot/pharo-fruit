@@ -611,6 +611,125 @@ body.dragging,body.dragging .arc{cursor:grabbing!important;user-select:none;-web
   background:radial-gradient(circle at 50% 30%,#ffd99b 0%,#f8ab22 55%,#ef7d1f 100%)}
 .v2q .ring img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;height:auto;max-height:none;max-width:none;filter:none}
 @media (max-width:900px){.v2q .ring{width:min(100%,330px)}}
+/* v3: hero: no floating ingredient pieces; soda-style fizz */
+.hero .bits{display:none}
+.fz{position:absolute;bottom:-12px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 35% 30%,#fff 0 30%,rgba(255,255,255,.55) 55%,rgba(255,255,255,.15) 100%);
+  box-shadow:0 0 0 .6px rgba(255,255,255,.55);
+  animation:fzRise var(--d,4s) linear var(--dl,0s) infinite;will-change:transform}
+@keyframes fzRise{
+  0%{transform:translate(0,0) scale(.7);opacity:0}
+  8%{opacity:var(--o,.7)}
+  25%{transform:translate(var(--j,3px),-27vh) scale(.8)}
+  50%{transform:translate(calc(var(--j,3px) * -1),-54vh) scale(.95)}
+  75%{transform:translate(var(--j,3px),-81vh) scale(1.08)}
+  92%{opacity:var(--o,.7)}
+  100%{transform:translate(0,-108vh) scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fz{display:none}}
+/* v3: hero without the slide number and the autoplay control */
+#count,#auto{display:none!important}
+/* v3: scrolling features section: no big step number, no caption under the icons */
+.in-num,.in-cap{display:none!important}
+/* v3: shop: caption centred under the cards, smaller cards, larger products, no + buttons */
+.grab{display:flex;flex-direction:column}
+.grab h2{order:1}.grab .cards{order:2}.grab .cap{order:3}
+.grab .cap{position:static;align-self:center;text-align:center;max-width:780px;margin:calc(var(--w)*40) auto 0;padding:0 16px;
+  font-family:var(--body);font-size:clamp(18px,1.55vw,23px);line-height:1.85;color:var(--ink);letter-spacing:0;text-transform:none}
+.grab .cap b{font-family:var(--disp);font-weight:800;font-size:1.25em;color:#e0352b}
+.grab .cards{width:100%;max-width:calc(var(--w)*1120);margin-inline:auto}
+.card{height:calc(var(--w)*350)}
+.card .pk{top:calc(var(--w)*66);height:calc(var(--w)*300);width:calc(var(--w)*150);margin-left:calc(var(--w)*-75)}
+.card .add{display:none!important}
+@media (max-width:819px){
+  .grab .cards{max-width:460px}
+  .grab .cap{margin-top:26px;font-size:17px}
+  .card{height:min(96vw,400px)}
+  .card .pk{top:18%;height:76%;width:40%;margin-left:-20%}
+}
+/* v3: shop heading and text side by side, divided by a vertical line */
+.grab .ghead{order:1;display:flex;align-items:center;gap:clamp(22px,2.6vw,44px);direction:rtl;width:100%;max-width:calc(var(--w)*1120);margin-inline:auto;padding:0 calc(var(--w)*4)}
+.grab .ghead h2{flex:none;margin:0;padding:0}
+.grab .ghead .cap{flex:0 1 auto;margin:0;padding:6px 0 6px 0;padding-inline-start:clamp(22px,2.6vw,44px);border-inline-start:2px solid rgba(43,29,22,.22);
+  text-align:right;align-self:center;max-width:620px;font-size:clamp(17px,1.4vw,21px);line-height:1.75}
+.grab .cards{margin-top:calc(var(--w)*34)}
+@media (max-width:819px){
+  .grab .ghead{flex-direction:column;align-items:flex-start;gap:14px;padding:0 16px;max-width:460px}
+  .grab .ghead h2{padding:0}
+  .grab .ghead .cap{border-inline-start:0;padding:14px 0 0;padding-inline-start:0;border-top:2px solid rgba(43,29,22,.18);font-size:16.5px;max-width:none;width:100%}
+}
+/* v3: card fizz rises the card's height, not the screen's */
+.v2s .fizz .fz{animation-name:fzRiseCard}
+@keyframes fzRiseCard{0%{transform:translate(0,0) scale(.7);opacity:0}8%{opacity:var(--o,.7)}25%{transform:translate(var(--j,3px),-190px) scale(.8)}50%{transform:translate(calc(var(--j,3px) * -1),-380px) scale(.95)}75%{transform:translate(var(--j,3px),-570px) scale(1.08)}92%{opacity:var(--o,.7)}100%{transform:translate(0,-760px) scale(1.15);opacity:0}}
+/* v3: no logo in the header (its space is kept so the menu stays centred) */
+.nav .brand{visibility:hidden!important;pointer-events:none}
+/* v3: "أماكن التوفر" is now a menu link; the separate button is hidden */
+.nav .acts{visibility:hidden!important;pointer-events:none}
+@media (max-width:819px){.pill a{padding:0 8px;font-size:13px}.pill{gap:0}}
+@media (max-width:379px){.pill a{padding:0 6px;font-size:12px}}
+/* v3: header is just the menu, centred across the full width; it lists every section */
+@media (min-width:820px){
+  .nav{display:flex!important;justify-content:center;align-items:center}
+  .nav .pill{grid-column:auto;max-width:calc(100vw - 48px)}
+  .pill a{padding:0 clamp(10px,1.1vw,18px)}
+}
+@media (max-width:819px){
+  .pill{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  .pill::-webkit-scrollbar{display:none}
+  .pill a{flex:none;padding:0 11px;font-size:13.5px}
+}
+@media (max-width:379px){.pill a{padding:0 9px;font-size:13px}}
+/* v3: hero: slogan above the boxes; boxes, arrow and name moved down; smaller name and arrow */
+.slogan{position:absolute;left:50%;top:calc(50% - var(--u)*335);height:calc(var(--u)*190);width:auto;transform:translateX(-50%);z-index:55;pointer-events:none;
+  filter:drop-shadow(0 calc(var(--u)*6) calc(var(--u)*14) rgba(0,0,0,.18))}
+.play{top:calc(50% + var(--u)*302);width:calc(var(--u)*38);height:calc(var(--u)*38);margin:calc(var(--u)*-19) 0 0 calc(var(--u)*-19)}
+.play svg{width:calc(var(--u)*13);height:calc(var(--u)*13)}
+.title{top:calc(50% + var(--u)*336);margin-top:calc(var(--u)*60*-.26)}
+@media (max-width:819px){
+  .slogan{top:calc(40px + env(safe-area-inset-top));height:auto;width:min(42vw,190px)}
+  .play{top:auto;bottom:calc(120px + env(safe-area-inset-bottom) + 10vw + 48px);width:38px;height:38px;margin:0 0 0 -19px}
+  .play svg{width:13px;height:13px}
+  .title{top:auto;margin-top:0}
+}
+@media (max-width:819px) and (orientation:landscape){.slogan{top:12px;width:auto;height:30vh}}
+/* v3 phones: name and arrow sit just above the bottom menu */
+@media (max-width:819px) and (orientation:portrait){
+  .title{bottom:calc(86px + env(safe-area-inset-bottom))}
+  .play{bottom:calc(86px + env(safe-area-inset-bottom) + min(15vw,72px) + 8px)}
+}
+/* v3: slogan lives in the header, on the right; shown over the dark sections */
+.nslogan{position:absolute;right:calc(var(--n)*28);top:50%;transform:translateY(-50%);display:block;line-height:0;transition:opacity .35s,visibility .35s}
+.nslogan img{display:block;height:calc(var(--n)*96);min-height:70px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+/* over light sections the slogan sits on a round badge in the site's dark cola gradient */
+.nslogan::before{content:"";position:absolute;left:50%;top:50%;width:132%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:-1;
+  background:linear-gradient(165deg,#b5482a 0%,#6c2410 48%,#3A1A08 100%);box-shadow:0 10px 26px -10px rgba(40,14,4,.55);transition:opacity .35s,transform .45s cubic-bezier(.34,1.4,.64,1)}
+.nav:not(.dk) .nslogan::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.nslogan{isolation:isolate}
+.nav:not(.dk) .nslogan img{height:calc(var(--n)*72);min-height:56px;filter:none}
+.nav:not(.dk) .nslogan{top:calc(50% + 8px);right:calc(var(--n)*40)}
+.nslogan{transition:opacity .35s,visibility .35s,top .35s,right .35s}
+@media (max-width:819px){.nav:not(.dk) .nslogan img{height:auto;min-height:0;width:min(19vw,80px)}.nslogan::before{width:126%}.nav:not(.dk) .nslogan{top:20px;right:22px}}
+@media (max-width:819px){
+  .nslogan{right:14px;top:12px;transform:none}
+  .nslogan img{height:auto;min-height:0;width:min(26vw,110px)}
+}
+@media (min-width:820px){.nav{height:calc(var(--n)*112)}}
+
+/* features: static packs image in the middle (replaces the 3D box) */
+.v2f .stage.packs{cursor:default;touch-action:auto;display:flex;align-items:center;justify-content:center}
+.v2f .stage.packs .duo{position:relative;z-index:1;display:block;width:auto;height:auto;max-width:100%;max-height:min(600px,46vw);filter:drop-shadow(0 22px 26px rgba(90,40,10,.22))}
+@media (max-width:1000px){.v2f .stage.packs .duo{max-height:520px;max-width:min(100%,420px)}}
+@media (max-width:600px){.v2f .stage.packs .duo{max-height:none;max-width:min(88vw,360px)}}
+
+/* phones: menu as two rows of four, nothing cut off, no sideways scrolling */
+@media (max-width:819px){
+  .pill{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 2px!important;width:calc(100vw - 16px);max-width:420px!important;
+    overflow:visible!important;border-radius:22px;padding:5px;box-sizing:border-box}
+  .pill a{flex:none;width:auto;min-width:0;height:34px!important;padding:0 2px!important;font-size:13.5px!important;white-space:nowrap;border-radius:99px}
+  .pill .hl,.nav.light .pill .hl{height:34px!important;transition:left .45s var(--ease),top .45s var(--ease),width .45s var(--ease),opacity .3s}
+  .title{bottom:calc(118px + env(safe-area-inset-bottom))!important}
+  .play{bottom:calc(118px + env(safe-area-inset-bottom) + min(15vw,72px) + 8px)!important}
+}
+@media (max-width:359px){.pill a{font-size:12px!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -619,27 +738,21 @@ body.dragging,body.dragging .arc{cursor:grabbing!important;user-select:none;-web
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <!-- intro -->
-<div id="intro" aria-hidden="true">
-  <div class="logo-stamp">
-    <img src="img/wm-fruit-ar.png" alt="فاروفروت" width="878" height="168">
-  </div>
-  <button id="skip" type="button">Skip intro</button>
-</div>
 
 <!-- nav -->
-<header class="nav pre logo-w" id="nav">
-  <a class="brand" href="#flavors" aria-label="فاروفروت، الصفحة الرئيسية"><img class="lg-w" src="img/wm-fruit-ar-white.png" alt="فاروفروت" width="878" height="168"><img class="lg-c" src="img/wm-fruit-ar.png" alt="" width="878" height="168"></a>
+<header class="nav pre logo-w dk" id="nav">
+  <a class="nslogan" href="#flavors" aria-label="فوار هيطفي النار، افتح، فوّر، اشرب، الرئيسية"><img src="img/hero-slogan.webp" alt="" width="900" height="784"></a>
   <nav class="pill" id="pill" aria-label="أقسام الصفحة" dir="rtl">
     <span class="hl" id="hl"></span>
+    <a href="#flavors" data-s="home">الرئيسية</a>
+    <a href="#inside" data-s="inside">الفوائد</a>
     <a href="#shop" data-s="shop">منتجاتنا</a>
     <a href="#features" data-s="features">المميزات</a>
     <a href="#how" data-s="how">الاستخدام</a>
     <a href="#faq" data-s="faq">الأسئلة</a>
     <a href="#health" data-s="health">صحتك</a>
+    <a href="#avail" data-s="avail">أماكن التوفر</a>
   </nav>
-  <div class="acts">
-    <a class="cta" href="#avail">أماكن التوفر</a>
-  </div>
 </header>
 
 <main>
@@ -655,7 +768,6 @@ body.dragging,body.dragging .arc{cursor:grabbing!important;user-select:none;-web
     </button>
     <h1 class="title disp" id="title" dir="auto" aria-live="polite"></h1>
     <div class="count disp" id="count" aria-hidden="true"></div>
-    <img class="sticker" src="img/sticker-fire.webp" alt="فوار يطفي النار" width="700" height="516">
     <button class="auto" id="auto" type="button" aria-pressed="true" aria-label="Autoplay flavours">
       <i><svg class="pa" viewBox="0 0 10 10"><rect x="1.5" y="1" width="2.4" height="8" rx=".6"/><rect x="6.1" y="1" width="2.4" height="8" rx=".6"/></svg><svg class="pl" viewBox="0 0 10 10"><path d="M2.4 1v8L9 5z"/></svg></i>Autoplay
     </button>
@@ -675,10 +787,10 @@ body.dragging,body.dragging .arc{cursor:grabbing!important;user-select:none;-web
     <div class="in-frame" id="inFrame2">
       <h2 class="in-head disp" id="inHead"></h2>
       <div class="in-icons" id="inIcons">
-        <button type="button" aria-label="الخطوة 1: تخفيف الحموضة"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19 14 10"/></svg></button>
-        <button type="button" aria-label="الخطوة 2: تخفيف حرقان المعدة"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="2.6" ry="3.6"/><ellipse cx="8" cy="12" rx="2.6" ry="3.6" transform="rotate(-20 8 12)"/><ellipse cx="16" cy="12" rx="2.6" ry="3.6" transform="rotate(20 16 12)"/><ellipse cx="12" cy="17" rx="2.6" ry="3.6"/></svg></button>
-        <button type="button" aria-label="الخطوة 3: تخفيف عسر الهضم الحمضي"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
-        <button type="button" aria-label="الخطوة 4: اختار طعمك"><svg viewBox="0 0 24 24"><path d="M13 2.5 5.5 13.5H12l-1 8 7.5-11H12z"/></svg></button>
+        <button type="button" aria-label="الخطوة 1: تخفيف الحموضة"><svg viewBox="0 0 24 24"><circle cx="9" cy="16" r="4"/><circle cx="15.5" cy="9.5" r="2.8"/><circle cx="9.5" cy="6" r="1.6"/></svg></button>
+        <button type="button" aria-label="الخطوة 2: تخفيف حرقان المعدة"><svg viewBox="0 0 24 24"><circle cx="9" cy="16" r="4"/><circle cx="15.5" cy="9.5" r="2.8"/><circle cx="9.5" cy="6" r="1.6"/></svg></button>
+        <button type="button" aria-label="الخطوة 3: تخفيف عسر الهضم الحمضي"><svg viewBox="0 0 24 24"><circle cx="9" cy="16" r="4"/><circle cx="15.5" cy="9.5" r="2.8"/><circle cx="9.5" cy="6" r="1.6"/></svg></button>
+        <button type="button" aria-label="الخطوة 4: اختار طعمك"><svg viewBox="0 0 24 24"><circle cx="9" cy="16" r="4"/><circle cx="15.5" cy="9.5" r="2.8"/><circle cx="9.5" cy="6" r="1.6"/></svg></button>
       </div>
       <p class="in-cap mono" id="inCap"></p>
     </div>
@@ -687,8 +799,10 @@ body.dragging,body.dragging .arc{cursor:grabbing!important;user-select:none;-web
 
   <!-- 3 · منتجاتنا -->
   <section class="grab" id="shop" aria-label="منتجاتنا">
-    <h2 class="disp rv" dir="rtl"><span class="ln2"><span>منتجاتنا</span></span></h2>
-    <p class="cap mono fade" dir="rtl">فاروفروت وفارو كولا، حبيبات فوارة<br>بتساعد على تخفيف حموضة المعدة.<br>اختار الطعم اللي بتحبه.</p>
+    <div class="ghead" dir="rtl">
+      <h2 class="disp rv" dir="rtl"><span class="ln2"><span>منتجاتنا</span></span></h2>
+      <p class="cap fade" dir="rtl">فاروفروت وفارو كولا، حبيبات فوارة بتساعد على تخفيف حموضة المعدة.<br><b>اختار الطعم اللي بتحبه.</b></p>
+    </div>
     <div class="cards" id="cards"></div>
   </section>
 
@@ -701,10 +815,9 @@ body.dragging,body.dragging .arc{cursor:grabbing!important;user-select:none;-web
         <div class="fe f1 rv2" style="--dl:0.35s"><img class="ic" src="img/feat-acidity.png" alt="" width="320" height="320" loading="lazy"><h3 class="rib">تخفيف الحموضة</h3><p>بيساعد على تخفيف إحساس الحموضة المزعج بعد الأكل.</p></div>
         <div class="fe f2 rv2" style="--dl:0.55s"><img class="ic" src="img/feat-heartburn.png" alt="" width="320" height="320" loading="lazy"><h3 class="rib">تخفيف حرقان المعدة</h3><p>بيساعد على تخفيف الشعور بحرقان المعدة.</p></div>
       </div>
-      <div class="stage rv2" aria-hidden="true">
-        <div class="halo"></div>
-        <img class="still" src="img/fruit-box.jpg" alt="" style="--m:url(img/fruit-box-m.png)">
-        <canvas id="featGL"></canvas>
+      <div class="stage packs rv2">
+        <div class="halo" aria-hidden="true"></div>
+        <img class="duo" src="img/feat-packs3.webp" alt="علبة فاروكولا وعلبة فاروفروت مع كوباية مشروب فوار" width="857" height="918" loading="lazy">
       </div>
       <div class="ocol oc-l">
         <div class="fe f3 rv2" style="--dl:0.45s"><img class="ic" src="img/feat-indigestion.png" alt="" width="320" height="320" loading="lazy"><h3 class="rib">تخفيف عسر الهضم الحمضي</h3><p>بيساعد على تخفيف أعراض عسر الهضم الحمضي.</p></div>
@@ -815,7 +928,7 @@ body.dragging,body.dragging .arc{cursor:grabbing!important;user-select:none;-web
 
   <!-- 8 · أماكن التوفر (from v2) -->
   <section class="v2f v2w" id="avail" aria-label="أماكن التوفر" dir="rtl">
-    <video class="wbg" autoplay muted loop playsinline preload="auto" poster="img/where-bg.jpg" aria-hidden="true"><source src="img/where-bg.mp4" type="video/mp4"></video>
+    <video class="wbg" autoplay muted loop playsinline preload="auto" poster="img/where-bg2.jpg" aria-hidden="true"><source src="img/where-bg2.mp4" type="video/mp4"></video>
     <div class="wshade" aria-hidden="true"></div>
     <div class="w-grid">
       <div>
@@ -1019,7 +1132,8 @@ async function loadAndPopulateBars() {
 /* v3: render one model, untouched, to a transparent PNG for the 2D spots (cards, 3-pack, cart) */
 /* v3: availability video: no autoplay when the viewer asked for reduced motion */
 { const v = document.querySelector('.v2w .wbg');
-  if (v) { if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
+  if (v) { v.loop = true; v.addEventListener('ended', () => { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
     else { const vIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), {threshold:.05}); vIO.observe(v); } } }
 
 /* v3: the turning 3D Pharofruit box in the middle of the features section */
@@ -1094,8 +1208,21 @@ function fizz(host, n, seed) {
     host.appendChild(b);
   }
 }
-fizz(document.getElementById('fizz'), innerWidth < 760 ? 14 : 26, 41);
-fizz(document.getElementById('fizz2'), 9, 77);
+/* v3: hero fizz like a soft drink: lots of tiny bubbles rising fast in thin streams */
+function soda(host, streams, perStream, seed) {
+  let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < streams; k++) {
+    const x = 3 + r() * 94, d = 7 + r() * 5;
+    for (let i = 0; i < perStream; i++) {
+      const b = document.createElement('i'); b.className = 'fz';
+      const size = 2 + Math.pow(r(), 1.8) * 5;
+      b.style.cssText = `left:calc(${x.toFixed(1)}% + ${((r() - .5) * 14).toFixed(0)}px);width:${size.toFixed(1)}px;height:${size.toFixed(1)}px;--d:${(d * (.85 + r() * .3)).toFixed(2)}s;--dl:${(-(i / perStream) * d - r() * .3).toFixed(2)}s;--j:${((r() - .5) * 8).toFixed(1)}px;--o:${(.45 + r() * .45).toFixed(2)}`;
+      host.appendChild(b);
+    }
+  }
+}
+soda(document.getElementById('fizz'), innerWidth < 760 ? 9 : 18, innerWidth < 760 ? 6 : 7, 41);
+soda(document.getElementById('fizz2'), 9, 6, 77);   // v3: health card uses the same soft-drink fizz as the hero
 
 /* ---------- hero arc (3D) ---------- */
 const arc = $('#arc'), hero = $('#flavors');
@@ -1111,7 +1238,18 @@ function measure() {
   VW = innerWidth; VH = innerHeight;
   const vh = hero.clientHeight, mobile = VW < 820;
   const u = mobile ? Math.min(VW / 560, vh / 980) : Math.min(VW / 1440, vh / 900);
-  geo = { u, sx: mobile ? 1.02 : 1, cx: VW / 2, cy: mobile ? vh * .40 : vh / 2 - 78 * u };
+  geo = { u, sx: mobile ? 1.02 : 1, cx: VW / 2, cy: mobile ? vh * .44 : vh / 2 + 12 * u };
+  // v3 phones: fit the boxes in the space left between the slogan and the arrow, whatever the screen's height
+  const slg = document.querySelector('.slogan');
+  if (mobile) {
+    const sw = Math.min(VW * .26, 110);
+    const topY = 12 + sw * 784 / 900 + 14;
+    const playTop = vh - (118 + Math.min(VW * .15, 72) + 8 + 38);
+    const botY = playTop - 16;
+    geo.cy = (topY + botY) / 2;
+    geo.mH = Math.max(120, Math.min((botY - topY) * .92, VW * .72, 330));
+    geo.msp = Math.min(VW * .47, geo.mH * .95);
+  }
   if (renderer) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, VW < 820 ? 1.75 : 2));
     renderer.setSize(VW, VH, false);
@@ -1130,11 +1268,11 @@ function heroState(j, now, top) {
   // v3: two packages at a time (one of each flavour), centred as a pair and larger;
   // the carousel still loops forever: the left one slides out and fades as the next fades in on the right
   const k = j - pos, d = k - .5, ad = Math.abs(d), u = geo.u, mobile = VW < 820;
-  const SP = mobile ? 280 : 470, H = mobile ? 360 : 455;
+  const SP = mobile ? 280 : 470, H = mobile ? 440 : 500;
   const out = Math.max(0, ad - .5);
   const bob = reduce ? 0 : Math.sin(now / 4600 * Math.PI * 2 + j * 1.37);
   const lead = 1 + .06 * Math.max(0, 1 - Math.abs(k));
-  return { x: geo.cx + d * SP * u * geo.sx, y: top + geo.cy + out * 40 * u - (bob * .5 + .5) * 9 * u, h: (H - out * 90) * u * lead,
+  return { x: geo.cx + d * (mobile ? geo.msp : SP * u * geo.sx), y: top + geo.cy + out * 40 * u - (bob * .5 + .5) * 9 * u, h: mobile ? geo.mH * (1 - out * .2) * lead : (H - out * 90) * u * lead,
     rz: d * 7 + bob * .4, ry: d * 24, z: -ad * 34 * u,
     op: Math.max(0, 1 - out * 1.15) };
 }
@@ -1171,14 +1309,14 @@ function fitTitle(name) {
   const t = $('#title');
   fitCtx.font = '800 100px "Baloo Bhaijaan 2"';
   if (innerWidth < 820) {   // phones: the longest word must fit the screen width
-    const base = clamp(innerWidth * .125, 40, 64);
+    const base = clamp(innerWidth * .095, 32, 46);
     const wMax = Math.max(...name.toUpperCase().split(' ').map(w => fitCtx.measureText(w).width));
     t.style.fontSize = Math.min(base, (innerWidth - 36) * 100 / wMax) + 'px';
     return;
   }
   const w = fitCtx.measureText(name.toUpperCase()).width;
   const u = Math.min(innerWidth / 1440, hero.clientHeight / 900);
-  t.style.fontSize = Math.min(96 * u, 760 * u * 100 / w) + 'px';
+  t.style.fontSize = Math.min(60 * u, 760 * u * 100 / w) + 'px';
 }
 function onFlavour(f, dir, dur, quiet) {
   setTimeout(() => fitTitle(FLAVS[f].name), quiet || reduce ? 0 : dur * T.revealAt);
@@ -1442,19 +1580,22 @@ function addToCart(items) {
 /* ---------- nav: active pill + theme ---------- */
 const nav = $('#nav'), hl = $('#hl'), links = [...document.querySelectorAll('.pill a')];
 function moveHl(a) {
-  hl.style.left = a.offsetLeft + 'px'; hl.style.width = a.offsetWidth + 'px';
+  hl.style.left = a.offsetLeft + 'px'; hl.style.width = a.offsetWidth + 'px'; hl.style.top = a.offsetTop + 'px';
   links.forEach(l => l.classList.toggle('on', l === a));
 }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const on = links.find(l => l.classList.contains('on')); if (on) moveHl(on); });
 function navState() {
   const y = innerHeight * .35;
-  let cur = null;
-  [['inside','features'],['shop','shop'],['features','features'],['how','how'],['faq','faq'],['health','health'],['avail','avail']].forEach(([id, k]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) cur = k; });
+  let cur = 'home';
+  [['inside','inside'],['shop','shop'],['features','features'],['how','how'],['faq','faq'],['health','health'],['avail','avail']].forEach(([id, k]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) cur = k; });
   const a = links.find(l => l.dataset.s === cur);
-  if (a) { if (!a.classList.contains('on')) moveHl(a); hl.style.opacity = 1; }
-  else { links.forEach(l => l.classList.remove('on')); hl.style.opacity = 0; }
+  if (a) {
+    if (!a.classList.contains('on')) { moveHl(a);  }
+    hl.style.opacity = 1;
+  }
   nav.classList.toggle('dark', false);
-  nav.classList.toggle('light', !!cur);
-  nav.classList.toggle('logo-w', !cur || cur === 'avail' || (cur === 'features' && document.getElementById('features').getBoundingClientRect().top > y));
+  nav.classList.toggle('light', cur !== 'home');
+  nav.classList.toggle('dk', cur === 'home' || cur === 'inside' || cur === 'avail');
 }
 
 /* ---------- scroll reveals ---------- */
@@ -1595,7 +1736,7 @@ if (renderer) {
   scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
   scene.add(new THREE.AmbientLight(0xffffff, .55));
   const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(-.6, .9, 1.4); scene.add(key);
-  loadAndPopulateBars().then(() => { ready = true; document.body.classList.add('gl'); try { initFeatureStage(); } catch (e) { console.warn('feature stage', e); } }).catch(err => console.error('GLB load failed', err));
+  loadAndPopulateBars().then(() => { ready = true; document.body.classList.add('gl');  }).catch(err => console.error('GLB load failed', err));
 }
 
 /* ---------- intro → hero entrance ---------- */
@@ -1603,7 +1744,7 @@ const intro = $('#intro'), vid = null;
 let entered = false;
 function enterHero() {
   if (entered) return; entered = true;
-  intro.classList.add('gone'); document.body.classList.remove('locked');
+  if (intro) intro.classList.add('gone'); document.body.classList.remove('locked');
   nav.classList.remove('pre');
   lastInteract = performance.now() + T.enterBars;
   if (reduce) { goTo(1, 0, true); driftBits(); return; }
@@ -1615,13 +1756,13 @@ function enterHero() {
   driftBits();
 }
 function showLogo() {
-  if (intro.classList.contains('logo') || entered) return;
+  if (!intro || intro.classList.contains('logo') || entered) return;
   intro.classList.add('logo');
   const st = intro.querySelector('.logo-stamp');
   st.animate([{opacity:0, transform:'scale(.72)'},{opacity:1, transform:'scale(1.04)', offset:.7},{opacity:1, transform:'scale(1)'}], {duration:T.logoPop, easing:'ease-out', fill:'forwards'});
   setTimeout(enterHero, T.logoPop + T.logoHold);
 }
-$('#skip').addEventListener('click', enterHero);
+{ const sk = $('#skip'); if (sk) sk.addEventListener('click', enterHero); }
 
 layout();
 document.fonts.load('800 100px "Baloo Bhaijaan 2"').then(() => fitTitle(FLAVS[mod(target, 2)].name));
@@ -1633,12 +1774,7 @@ setStep(0, true);
 navState();
 requestAnimationFrame(frame);
 
-if (reduce) { enterHero(); }
-else {
-  // v3: logo-only loading screen: the logo is already showing (CSS); hand over to the hero after a short hold
-  intro.classList.add('logo');
-  setTimeout(enterHero, Math.max(500, 1500 - performance.now()));
-}
+enterHero();   // v3: no loading screen: go straight to the hero
 
 /* v3: fade-in for the features section */
 { const els = document.querySelectorAll('.v2f .rv2');
